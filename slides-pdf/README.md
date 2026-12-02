@@ -1,35 +1,40 @@
-## Slides PDFs
+## Slide PDFs
 
-This directory contains the released slide PDFs, published by `slidemk --release`.
-
-Changes in this directory are reflected on the course website, so **changes to
-file names** need to be adjusted in the website repository.
-
-The layout mirrors `slides/`:
+The published slide PDFs of this lecture: one PDF per deck, in the chapter folders of `slides/`.
 
 ```
 slides-pdf
-├── 01-intro
-│   ├── 01-basics.pdf
-│   ├── 02-learning.pdf
+├── 02-lifecycle
+│   ├── 02-lifecycle-01-lifecycle.pdf
+│   ├── 02-lifecycle-02-best-practices.pdf
+│   └── 02-lifecycle-03-data-leakage.pdf
+├── 04-preproc
 │   ...
-├── 05-featsel
-│   ├── 01-intro.pdf
-│   ...
-│   └── 99-literature.pdf
+│   └── extra/04-preproc-preprocessing-intro.pdf
 ...
 ```
 
-Here, `slides-pdf/<chapter>/<NN>-<topic>.pdf` is built from
-`slides/<chapter>/<NN>-<topic>.tex`, and `<chapter>/99-literature.pdf` from
-`slides/<chapter>/references.bib`.
+- `<chapter>/<chapter>-<NN>-<topic>.pdf` is the deck `slides/<chapter>/<NN>-<topic>.tex`
+  (e.g. `02-lifecycle/02-lifecycle-01-lifecycle.pdf` is `slides/02-lifecycle/01-lifecycle.tex`).
+- `<chapter>/<chapter>-99-literature.pdf` is the chapter's literature list (from `slides/<chapter>/references.bib`).
+- `<chapter>/extra/<chapter>-<name>.pdf`: PDFs without a source in this repo that the course website still links.
 
-The top-level PDFs are not built from this repo's decks; they stay because the
-`slds-lmu/i2ml` website links them:
+**Keep the chapter prefix in the file names.** The course websites embed these PDFs with the `pdfjs`
+shortcode, which shows and downloads the bare file name ("Download »01-intro.pdf«"). Without the prefix, decks
+of different chapters share a name (`01-intro.pdf`) and students' downloads collide (`01-intro (1).pdf`). A
+`download="..."` attribute does not help: the PDFs are served from github.com, another origin, where browsers
+ignore it. Only unique file names work (decided 2026-12-02; `lecture_service_2`, `DECISIONS.md`, "Release PDFs
+carry the chapter as file name prefix").
 
-- `slides-fs-*.pdf`, `chapter-literature-feature-selection.pdf`: copies from
-  `lecture_sl`.
-- `slides-preprocessing-*.pdf`, `slides-imputation-*.pdf`: renders of the old
-  Rmd sources in `slides/04-preproc/rmds/` and
-  `slides/06-imputation/rmds_from_eds_folder/`. Their content now lives,
-  restructured, in the `04-preproc` and `06-imputation` decks.
+Publishing: `slidemk --release` from the lecture root builds the decks and copies each PDF that is newer than
+its copy here, under these names. Bundles are not published here (see the status page and the `latest`
+release). The course website (`slds-lmu/i2ml`) links these files, so renaming or removing one needs the
+matching change in the website repository.
+
+State after the slidemk migration (2026-12): the PDFs here are the ones that were published before the migration,
+moved to these names with their content unchanged; many are older than their sources, and 21 decks have no PDF here
+yet. After reviewing fresh builds, the lecturers publish them with `slidemk --release`.
+
+The PDFs of `04-preproc/01`, `02`, `05`, `02-lifecycle/03` and `06-imputation/01`, `02` and the two in `extra/`
+are renders of the old Rmd sources, not of the `.tex` decks. The feature-selection PDFs the course website
+shows are `lecture_sl`'s (`09-feature-selection`).
